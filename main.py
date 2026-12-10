@@ -16,7 +16,14 @@ st.title("AutoDash")
 def carregar(arquivo) -> pd.DataFrame:
     return pd.read_excel(arquivo, engine="openpyxl")
 
-arquivo = st.file_uploader("Adicione sua planilha Excel", type=["xlsx"])
+if "arquivo" not in st.session_state:
+    st.session_state.arquivo = None
+
+if st.session_state.arquivo is None:
+    arquivo = st.file_uploader(arquivo = st.file_uploader("Adicione sua planilha Excel", type=["xlsx"]))
+    if arquivo is not None:
+        st.session_state.arquivo = arquivo
+        st.rerun
 
 def analisar(df: pd.DataFrame) -> dict:
     analise = {
@@ -55,8 +62,8 @@ def analisar(df: pd.DataFrame) -> dict:
 
     return analise
 
-if arquivo is not None:
-    df = carregar(arquivo)
+if st.session_state.arquivo is not None:
+    df = carregar(st.session_state.arquivo)
     resultado = analisar(df)
     st.write(resultado)
 
@@ -65,7 +72,9 @@ if arquivo is not None:
 
     dados_grafico = (df.groupby(coluna_categoria)[coluna_valor].sum().reset_index())
 
-    fig = px.line(dados_grafico, x = coluna_categoria, y = coluna_valor, title="Resumo por categoria")
-    st.plotly_chart(fig, use_container_width=True)
+    fig = px.line(dados_grafico, x = coluna_categoria, y = coluna_valor, title = "Resumo por categoria")
+    st.plotly_chart(fig, use_container_width = True)
 
+    fig = px.bar(dados_grafico, x = coluna_categoria, y = coluna_valor, title = "Resumo por categoria")
+    st.potly_chart(fig, use_container_width = True)
         
