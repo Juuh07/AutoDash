@@ -20,10 +20,10 @@ if "arquivo" not in st.session_state:
     st.session_state.arquivo = None
 
 if st.session_state.arquivo is None:
-    arquivo = st.file_uploader(arquivo = st.file_uploader("Adicione sua planilha Excel", type=["xlsx"]))
+    arquivo = st.file_uploader("Adicione sua planilha Excel", type=["xlsx"])
     if arquivo is not None:
         st.session_state.arquivo = arquivo
-        st.rerun
+        st.rerun()
 
 def analisar(df: pd.DataFrame) -> dict:
     analise = {
@@ -76,5 +76,5 @@ if st.session_state.arquivo is not None:
     st.plotly_chart(fig, use_container_width = True)
 
     fig = px.bar(dados_grafico, x = coluna_categoria, y = coluna_valor, title = "Resumo por categoria")
-    st.potly_chart(fig, use_container_width = True)
+    st.plotly_chart(fig, use_container_width = True)
         
